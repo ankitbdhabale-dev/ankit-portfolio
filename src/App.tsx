@@ -5,12 +5,10 @@ import {
   Check,
   Code2,
   Copy,
-  Cpu,
   ExternalLink,
   Github,
   Linkedin,
   Mail,
-  Sparkles,
   Wrench,
 } from 'lucide-react'
 import Navbar from '@/components/Navbar'
@@ -20,9 +18,9 @@ import SakuraScene from '@/components/SakuraScene'
 import ResumeSection from '@/components/ResumeSection'
 import LaptopHero from '@/components/LaptopHero'
 import MacbookScrollDemo from '@/components/macbook-scroll-demo'
-import { profile } from '@/data/profile'
+import { profile, studyBuddyDisclosure, portfolioDisclosure } from '@/data/profile'
 
-const SKILL_ICONS = [Code2, Cpu, Sparkles, Wrench] as const
+const SKILL_ICONS = [Code2, Wrench, Github] as const
 
 export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false)
@@ -150,7 +148,7 @@ export default function App() {
             <div className="py-5 md:pl-6">
               <p className="font-mono text-xs tracking-wider text-sage uppercase">Current Focus</p>
               <p className="mt-1 text-base font-semibold text-ivory">
-                {profile.year} · Web &amp; AI Learning Tools
+                {profile.year} · Python, CLI &amp; Git Basics
               </p>
             </div>
           </div>
@@ -175,8 +173,10 @@ export default function App() {
                 <strong className="font-semibold text-ivory">{profile.college}</strong>.
               </p>
               <p>
-                I started building Study Buddy because I wanted an easier way to revisit my notes. Working on it taught me how a React interface connects to a Python API, and how much detail goes into making a small tool feel useful.
+                {studyBuddyDisclosure} It is a study workspace for revisiting notes.
               </p>
+
+              <p>{portfolioDisclosure}</p>
 
               <div className="grid grid-cols-1 gap-4 pt-3 sm:grid-cols-3">
                 {profile.learningApproach.map((item) => (
@@ -198,13 +198,13 @@ export default function App() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div data-reveal className="max-w-2xl">
               <p className="font-mono text-xs font-medium tracking-[0.16em] text-sage uppercase">
-                02 · Skills &amp; Stack
+                02 · Skills
               </p>
               <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ivory sm:text-4xl">
                 Tools I&apos;m actively using and learning.
               </h2>
               <p className="mt-3 text-base leading-relaxed text-muted">
-                These are the tools I’ve used in projects or am currently learning through coursework and practice.
+                These are the basics I’m currently learning and practicing.
               </p>
             </div>
 
@@ -264,7 +264,7 @@ export default function App() {
               What I&apos;ve built so far.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted">
-              A few projects that show what I’ve been learning, from connecting an API to polishing an interface.
+              A look at the projects on this site and how they were made.
             </p>
           </div>
 
@@ -287,6 +287,8 @@ export default function App() {
                     {project.description}
                   </p>
 
+                  <p className="mt-3 text-sm font-semibold leading-relaxed text-ivory">{project.disclosure}</p>
+
                   <ul className="mt-5 space-y-2 border-t border-line pt-4 text-sm text-ivory">
                     {project.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
@@ -301,17 +303,6 @@ export default function App() {
                 </div>
 
                 <div className="mt-6 pt-2">
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-line bg-canvas/80 px-2.5 py-1 font-mono text-xs font-medium text-sage"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     {project.liveUrl && (
                       <a

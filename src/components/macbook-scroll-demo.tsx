@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FileText, Sparkles } from 'lucide-react'
 import { MacbookScroll } from '@/components/ui/macbook-scroll'
+import { studyBuddyDisclosure, portfolioDisclosure } from '@/data/profile'
 
 type PreviewKey = 'study-buddy' | 'portfolio'
 
@@ -36,7 +37,7 @@ function StudyBuddyPreview() {
             </div>
           </div>
           <div className="rounded-md border border-sage/20 bg-sage/10 px-2 py-1 text-[8px] text-sage-bright sm:text-[10px]">
-            Extracted via FastAPI + pypdf
+            PDF text extraction
           </div>
         </div>
 
@@ -94,7 +95,7 @@ function PortfolioPreview() {
             Ankit B <span className="italic text-sage">Dhabale.</span>
           </div>
           <p className="max-w-[92%] text-[8px] leading-relaxed text-muted sm:text-[11px]">
-            First-year Computer Science student at Newtoon School of Technology building web apps and learning tools.
+            First-year Computer Science student at Newtoon School of Technology.
           </p>
           <div className="flex items-center gap-2 pt-0.5">
             <span className="rounded-md bg-sage px-2.5 py-1 text-[8px] font-semibold text-canvas sm:text-[10px]">
@@ -117,8 +118,8 @@ function PortfolioPreview() {
               <div className="text-[8px] font-semibold text-ivory sm:text-[10px]">CS (AI/ML)</div>
             </div>
             <div className="rounded border border-sage/25 bg-forest/60 p-1.5">
-              <div className="font-mono text-[7px] text-sage-bright sm:text-[8px]">Latest Shipped</div>
-              <div className="text-[8px] text-sage sm:text-[10px]">Study Buddy PDF App</div>
+              <div className="font-mono text-[7px] text-sage-bright sm:text-[8px]">Project Preview</div>
+              <div className="text-[8px] text-sage sm:text-[10px]">Study workspace</div>
             </div>
           </div>
         </div>
@@ -178,6 +179,10 @@ export default function MacbookScrollDemo() {
           </button>
         </div>
       </div>
+
+      <p className="mx-auto mb-5 max-w-[780px] text-sm leading-relaxed text-muted">
+        {studyBuddyDisclosure} {portfolioDisclosure}
+      </p>
 
       <MacbookScroll>
         {activePreview === 'study-buddy' ? <StudyBuddyPreview /> : <PortfolioPreview />}

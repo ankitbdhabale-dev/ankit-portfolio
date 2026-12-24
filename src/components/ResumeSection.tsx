@@ -36,15 +36,17 @@ export default function ResumeSection() {
               {profile.projects.map(project => (
                 <div key={project.slug}>
                   <p className="font-semibold text-ivory">{project.name}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{project.description}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    {project.description} {project.disclosure}
+                  </p>
                 </div>
               ))}
             </div>
           </article>
           <article data-reveal className="resume-panel">
             <h3>Experience</h3>
-            <p className="mt-3 font-semibold text-ivory">Independent project work</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted">Built Study Buddy and this portfolio while learning full-stack development, responsive interfaces, and version control.</p>
+            <p className="mt-3 font-semibold text-ivory">Project work</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted">Project work presented with AI usage disclosed above.</p>
           </article>
         </div>
       </div>

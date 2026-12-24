@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import './LaptopHero.css'
+import { portfolioDisclosure, studyBuddyDisclosure } from '@/data/profile'
 
 const screens = [
-  { id: 'about', label: 'About', title: 'Hi, I’m Ankit.', detail: 'First-year CS student exploring web development and AI/ML.' },
-  { id: 'projects', label: 'Projects', title: 'Study Buddy', detail: 'A PDF study workspace built with React and FastAPI.' },
-  { id: 'skills', label: 'Skills', title: 'My toolkit', detail: 'React, TypeScript, Python, FastAPI and the tools I’m learning.' },
-  { id: 'resume', label: 'Resume', title: 'Resume', detail: 'Education, skills and project experience in one place.' },
+  { id: 'about', label: 'About', title: 'Hi, I’m Ankit.', detail: 'First-year CS student learning programming and version control basics.', disclosure: portfolioDisclosure },
+  { id: 'projects', label: 'Projects', title: 'Study Buddy', detail: studyBuddyDisclosure, disclosure: undefined },
+  { id: 'skills', label: 'Skills', title: 'My skills', detail: 'Python (basics and core programming). CLI Basics (terminal navigation, file operations, running scripts). Git & GitHub Basics (clone, status, add, commit, push, pull, branching and PR basics).', disclosure: undefined },
+  { id: 'resume', label: 'Resume', title: 'Resume', detail: 'Education, skills and project experience in one place.', disclosure: undefined },
 ] as const
 
 export default function LaptopHero() {
@@ -41,6 +42,7 @@ export default function LaptopHero() {
                   <span className="screen-eyebrow">Portfolio / {screen.label}</span>
                   <strong>{screen.title}</strong>
                   <span className="screen-subtitle">{screen.detail}</span>
+                  {screen.disclosure && <span className="screen-subtitle">{screen.disclosure}</span>}
                   <a href={`#${screen.id}`}>Explore {screen.label} <ArrowUpRight size={13} aria-hidden="true" /></a>
                 </div>
               </div>

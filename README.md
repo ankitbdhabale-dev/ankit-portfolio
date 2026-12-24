@@ -1,28 +1,34 @@
-# Ankit B Dhabale · Portfolio
+# Ankit B Dhabale — Portfolio
 
-A personal portfolio built with React, TypeScript, Vite, and Tailwind CSS.
-
-**Live site:** https://ankit-portfolio-lime.vercel.app/
-
-## Features
-
-- Interactive laptop workspace with About, Projects, Skills, and Resume navigation
-- Responsive sage and linen theme with a sakura illustration and drifting petals
-- Reduced-motion support and a subtle desktop cursor effect
-- Resume section with PDF viewing and downloading
+A personal student portfolio using a calm sage-green and warm ivory palette. This portfolio website was also built using AI.
 
 ## Run locally
 
-```sh
-npm ci
+```bash
+npm install
 npm run dev
 ```
 
-## Production build
+To build for production:
 
-```sh
+```bash
 npm run build
-npm run preview
 ```
 
-Replace `public/resume.pdf` with your latest resume. Portfolio content lives in `src/data/profile.ts`.
+## Edit your details
+
+All personal details, skills, and project entries are stored in `src/data/profile.ts`. Update `profile` there to edit your bio, college, skills, or project links.
+
+## Skills represented
+
+- Python — basics and core programming
+- CLI Basics — terminal navigation, file operations, running scripts
+- Git & GitHub Basics — clone, status, add, commit, push, pull, branching and PR basics
+
+## Project disclosure
+
+Study Buddy was completely built using AI. I do not have knowledge of the underlying code written in it.
+
+## Interface
+
+The site includes scroll reveals, an interactive laptop workspace, and a scroll-animated project preview. Motion respects reduced-motion preferences.

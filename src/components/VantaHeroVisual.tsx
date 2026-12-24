@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { BookOpen, Code2, Cpu, Terminal } from 'lucide-react'
-import { profile } from '@/data/profile'
+import { profile, studyBuddyDisclosure } from '@/data/profile'
 
 export default function VantaHeroVisual() {
   const layerRef = useRef<HTMLDivElement>(null)
@@ -100,20 +100,20 @@ export default function VantaHeroVisual() {
             <div className="rounded-xl border border-line/90 bg-canvas/70 p-3.5 backdrop-blur-sm">
               <div className="flex items-center gap-2 font-mono text-[11px] text-sage">
                 <Code2 size={13} aria-hidden="true" />
-                <span>Frontend</span>
+                <span>CLI Basics</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-ivory/90">
-                React, TypeScript &amp; clean UI systems
+                Terminal navigation, file operations, running scripts
               </p>
             </div>
 
             <div className="rounded-xl border border-line/90 bg-canvas/70 p-3.5 backdrop-blur-sm">
               <div className="flex items-center gap-2 font-mono text-[11px] text-sage">
                 <Cpu size={13} aria-hidden="true" />
-                <span>AI / ML</span>
+                <span>Python</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-ivory/90">
-                Python, FastAPI &amp; study tooling
+                Basics and core programming
               </p>
             </div>
           </div>
@@ -122,12 +122,12 @@ export default function VantaHeroVisual() {
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-sage-bright">
                 <BookOpen size={13} aria-hidden="true" />
-                Latest Shipped
+                Project
               </span>
               <span className="font-mono text-[11px] text-sage">Study Buddy</span>
             </div>
             <p className="mt-1 text-xs leading-relaxed text-sage/90">
-              Upload course PDFs and query matching passages in real time.
+              {studyBuddyDisclosure}
             </p>
           </div>
         </div>

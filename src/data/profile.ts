@@ -10,7 +10,7 @@ export type ProjectItem = {
   badge: string
   description: string
   highlights: string[]
-  tags: string[]
+  disclosure: string
   liveUrl?: string
   repoUrl?: string
   liveLabel?: string
@@ -20,6 +20,9 @@ export type LearningNote = {
   title: string
   detail: string
 }
+
+export const studyBuddyDisclosure = 'Study Buddy was completely built using AI. I do not have knowledge of the underlying code written in it.'
+export const portfolioDisclosure = 'This portfolio website was built using AI.'
 
 export const profile = {
   name: 'Ankit B Dhabale',
@@ -32,56 +35,50 @@ export const profile = {
   github: 'https://github.com/ankitbdhabale-dev',
   linkedin: 'https://www.linkedin.com/in/ankit-dhabale-a77ba4431/',
   heroSummary:
-    'I’m a first-year CS student studying AI/ML at Newtoon School of Technology. I build web apps to put what I learn into practice, especially tools that make studying a little easier.',
+    'I’m a first-year CS student studying AI/ML at Newtoon School of Technology. I’m learning Python, terminal basics, and Git and GitHub basics.',
   learningApproach: [
     {
       title: 'Fundamentals first',
-      detail: 'I’m working through programming, logic, and math so I can understand the code I write.',
+      detail: 'I’m learning Python basics and practicing programming fundamentals.',
     },
     {
-      title: 'Learn by shipping',
-      detail: 'Study Buddy gave me a reason to connect a React interface to a Python API.',
+      title: 'Project transparency',
+      detail: studyBuddyDisclosure,
     },
     {
-      title: 'Calm, usable interfaces',
-      detail: 'Focusing on readability, keyboard navigation, and motion that stays out of the way.',
+      title: 'Everyday tools',
+      detail: 'I’m practicing terminal navigation, file operations, and Git and GitHub basics.',
     },
   ] satisfies LearningNote[],
   skills: [
     {
-      category: 'Web Development',
-      description: 'Building responsive, accessible interfaces with modern frontend fundamentals.',
-      items: ['React', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS'],
+      category: 'Python',
+      description: 'Basics and core programming.',
+      items: ['Python'],
     },
     {
-      category: 'AI / ML & Backend',
-      description: 'Exploring machine learning concepts alongside Python APIs and document workflows.',
-      items: ['Python', 'FastAPI', 'PDF text extraction (pypdf)', 'AI / ML foundations'],
+      category: 'CLI Basics',
+      description: 'Terminal navigation, file operations, and running scripts.',
+      items: ['Terminal navigation', 'File operations', 'Running scripts'],
     },
     {
-      category: 'UI & Motion Craft',
-      description: 'I care about readable layouts, keyboard access, and motion that feels comfortable.',
-      items: ['Responsive layouts', 'Semantic HTML', 'GSAP & ScrollTrigger', 'Lenis', 'Three.js & Vanta'],
-    },
-    {
-      category: 'Developer Tools',
-      description: 'Everyday tooling for version control, bundling, and component composition.',
-      items: ['Git', 'GitHub', 'Vite', 'Component registries'],
+      category: 'Git & GitHub Basics',
+      description: 'Everyday version control and collaboration basics.',
+      items: ['Clone', 'Status', 'Add', 'Commit', 'Push', 'Pull', 'Branching', 'PR basics'],
     },
   ] satisfies SkillGroup[],
   projects: [
     {
       slug: 'study-buddy',
       name: 'Study Buddy',
-      badge: 'Featured Project · Full-Stack',
-      description:
-        'An academic companion and PDF study workspace where students can upload study PDFs, ask questions about their material, and review matching passages in a focused chat interface.',
+      badge: 'Featured Project',
+      description: 'A study workspace for uploading PDFs, asking questions, and reviewing matching passages.',
+      disclosure: studyBuddyDisclosure,
       highlights: [
-        'Upload PDFs and extract document text in memory with FastAPI and pypdf',
-        'Ask questions and inspect ranked excerpt matches from your study material',
-        'Responsive React and Vite workspace built for focused reading',
+        'Upload study PDFs',
+        'Ask questions about the material',
+        'Review matching passages',
       ],
-      tags: ['React', 'Vite', 'FastAPI', 'Python', 'pypdf'],
       liveUrl: 'https://study-buddy-phi-wine.vercel.app/',
       liveLabel: 'Live Demo',
       repoUrl: 'https://github.com/ankitbdhabale-dev/study-buddy',
@@ -89,15 +86,13 @@ export const profile = {
     {
       slug: 'portfolio',
       name: 'Personal Portfolio Website',
-      badge: 'Personal Project · Frontend',
-      description:
-        'I built this site with React, TypeScript, Vite, and Tailwind CSS to share my work and practice responsive layouts and interaction design.',
+      badge: 'Personal Project',
+      description: 'A personal website for presenting my work, education, and skills.',
+      disclosure: portfolioDisclosure,
       highlights: [
-        'Lenis smooth scrolling synchronized with GSAP ScrollTrigger',
         'Interactive laptop workspace with section navigation and playback controls',
-        'Centered, responsive MacBook scroll showcase that respects reduced-motion settings',
+        'Responsive layout with reduced-motion support',
       ],
-      tags: ['React', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Lenis'],
       liveUrl: '#showcase',
       liveLabel: 'View Showcase',
     },
